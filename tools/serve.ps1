@@ -58,8 +58,16 @@ try {
         $response.ContentType = $contentType
         $response.Headers['Cache-Control'] = 'no-store'
         $response.ContentLength64 = $bytes.Length
-        $response.OutputStream.Write($bytes, 0, $bytes.Length)
-        $response.Close()
+        try {
+            if ($context.Request.HttpMethod -ne 'HEAD') {
+                $response.OutputStream.Write($bytes, 0, $bytes.Length)
+            }
+            $response.Close()
+        }
+        catch [System.Net.HttpListenerException] {
+            # The browser drops connections when navigating away mid-load.
+            $response.Abort()
+        }
         "$status $requestPath"
     }
 }

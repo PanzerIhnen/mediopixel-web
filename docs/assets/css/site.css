@@ -358,6 +358,10 @@ h3 {
   list-style: none;
 }
 
+.feature-list + p {
+  margin-top: 1.75rem;
+}
+
 .feature-list li {
   position: relative;
   padding-left: 1.75rem;
@@ -390,6 +394,18 @@ h3 {
   --bullet: var(--lime);
 }
 
+ol.feature-list li::before {
+  content: counter(list-item) ".";
+  top: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  background: none;
+  color: var(--bullet);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
 .shots {
   display: flex;
   gap: 1rem;
@@ -408,6 +424,10 @@ h3 {
 .shots img {
   border: 1px solid var(--line);
   border-radius: 0.75rem;
+}
+
+.shots--wide li {
+  flex-basis: min(78vw, 34rem);
 }
 
 .facts {
@@ -480,6 +500,14 @@ h3 {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     padding-bottom: 0;
     overflow: visible;
+  }
+
+  .shots--wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shots--wide li:first-child {
+    grid-column: 1 / -1;
   }
 }
 

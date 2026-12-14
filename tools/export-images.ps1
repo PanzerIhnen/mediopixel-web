@@ -156,6 +156,14 @@ for ($index = 0; $index -lt $shots.Count; $index++) {
 Export-Banner (Join-Path $Target 'pop-out\banner.jpg')
 Export-Resized (Join-Path $Source 'popout_icon_512px.jpg') (Join-Path $Target 'pop-out\icon.jpg') 256 256
 
+New-Item -ItemType Directory -Force (Join-Path $Target 'ichorworks') | Out-Null
+Export-Resized (Join-Path $Source 'ichorworks\cabecera.png') (Join-Path $Target 'ichorworks\banner.jpg') 1920 640
+$demoShots = Get-ChildItem (Join-Path $Source 'ichorworks\0*.png') | Sort-Object Name
+for ($index = 0; $index -lt $demoShots.Count; $index++) {
+    $width = if ($index -eq 0) { 1920 } else { 1280 }
+    Export-Resized $demoShots[$index].FullName (Join-Path $Target "ichorworks\shot-$($index + 1).jpg") $width ($width * 9 / 16)
+}
+
 Export-Icon (Join-Path $Target 'icon-48.png') 48
 Export-Icon (Join-Path $Target 'apple-touch-icon.png') 180
 Export-Favicon (Join-Path $Target 'icon-48.png') (Join-Path $Target '..\..\favicon.ico') 48
